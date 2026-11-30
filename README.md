@@ -80,6 +80,7 @@ complete sign-in in the browser rather than pasting credentials into chat.
 
 | Client | Connection route |
 | --- | --- |
+| ChatGPT | [Install the Poptin app in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af4987925088191b9b1d0e197b5476c) |
 | Claude | [Remote connector or Claude Code setup](docs/clients.md#claude) |
 | Cursor | [MCP configuration or plugin](docs/clients.md#cursor) |
 | Codex | [MCP setup or portable plugin](docs/clients.md#codex) |
