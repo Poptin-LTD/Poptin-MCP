@@ -26,6 +26,8 @@
 **Poptin MCP is the official connection between your AI agent and your
 [Poptin](https://www.poptin.com) account, so you can create email campaigns, analyze performance, and manage your marketing using natural language.** 
 
+[Sign up for free](https://app.popt.in/register?utm_source=github_mcp)
+
 With Poptin MCP, you can:
 
 📧 **Create and send email campaigns**
