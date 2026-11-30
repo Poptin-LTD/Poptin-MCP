@@ -87,6 +87,7 @@ complete sign-in in the browser rather than pasting credentials into chat.
 | Gemini | [Gemini CLI configuration or extension](docs/clients.md#gemini-cli) |
 | Replit | [![Add to Replit](https://img.shields.io/badge/Add_to-Replit-F26207?style=flat-square)](https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IlBvcHRpbiIsImJhc2VVcmwiOiJodHRwczovL21jcC5wb3B0LmluL21jcCJ9) <br>[MCP setup](docs/clients.md#replit) |
 | Grok | [Custom MCP connector](docs/clients.md#grok) |
+| OpenClaw | [Install the Poptin plugin from ClawHub](https://clawhub.ai/poptin/plugins/poptin) |
 | Other MCP clients | [Connect by URL](docs/clients.md#other-mcp-clients) |
 
 The Poptin team has tested OAuth and client connections and received customer
