@@ -85,10 +85,11 @@ complete sign-in in the browser rather than pasting credentials into chat.
 | ChatGPT / Codex | [Install the Poptin app in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af4987925088191b9b1d0e197b5476c) |
 | Claude | [Remote connector or Claude Code setup](docs/clients.md#claude) |
 | Cursor | [MCP configuration or plugin](docs/clients.md#cursor) |
+| Grok Bot | [Add MCP app](https://grok-bot.directory/apps/poptin) |
+| Perplexity Computer | [Add MCP connector](https://www.perplexity.ai/plugins/connectors/poptin) |
 | GitHub Copilot | [MCP in VS Code](docs/clients.md#github-copilot-in-vs-code) |
 | Gemini | [Gemini CLI configuration or extension](docs/clients.md#gemini-cli) |
 | Replit | [![Add to Replit](https://img.shields.io/badge/Add_to-Replit-F26207?style=flat-square)](https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IlBvcHRpbiIsImJhc2VVcmwiOiJodHRwczovL21jcC5wb3B0LmluL21jcCJ9) <br>[MCP setup](docs/clients.md#replit) |
-| Grok Bot | [Add MCP app](https://grok-bot.directory/apps/poptin) |
 | OpenClaw | [Install the Poptin plugin from ClawHub](https://clawhub.ai/poptin/plugins/poptin) |
 | Other MCP clients | [Connect by URL](docs/clients.md#other-mcp-clients) |
 
