@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "poptin",
+  "version": "1.0.0",
+  "description": "Draft email marketing campaigns, compare popup and form performance, and build audience segments with Poptin.",
+  "author": {
+    "name": "Poptin",
+    "url": "https://www.poptin.com/"
+  },
+  "homepage": "https://www.poptin.com/mcp/",
+  "repository": "https://github.com/Poptin-LTD/Poptin-MCP",
+  "license": "MIT",
+  "keywords": [
+    "email marketing",
+    "email campaigns",
+    "popups",
+    "forms",
+    "audience segments",
+    "ecommerce"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "poptin": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
