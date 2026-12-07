@@ -39,3 +39,10 @@ and remove or disable the plugin in Claude.
 
 The package uses the [MIT license](LICENSE), with branding exclusions in
 [NOTICE.md](NOTICE.md).
+
+## Included skills
+
+- [Analyze performance](skills/analyze-poptin-performance/SKILL.md)
+- [Manage audiences](skills/manage-poptin-audiences/SKILL.md)
+- [Manage email campaigns](skills/manage-poptin-email-campaigns/SKILL.md)
+- [Manage existing popups and forms](skills/manage-poptin-popups/SKILL.md)

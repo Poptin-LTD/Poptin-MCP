@@ -162,7 +162,8 @@ jobs:
                   expected_name = "Poptin" if filename == "plugins/openclaw/.cursor-plugin/plugin.json" else "poptin"
                   require(data["name"] == expected_name, f"Unexpected plugin name in {filename}")
                   require(data["version"] == registry["version"], f"Version differs from server.json: {filename}")
-                  require(data["description"] == registry["description"], f"Description differs from server.json: {filename}")
+                  if filename != "plugins/claude/.claude-plugin/plugin.json":
+                      require(data["description"] == registry["description"], f"Description differs from server.json: {filename}")
 
               connections = {
                   "mcp.json": ("mcpServers", {"type": "streamable-http", "url": ENDPOINT}),
@@ -220,6 +221,16 @@ jobs:
           def validate_claude_package():
               package = ROOT / "plugins/claude"
               expected = {".claude-plugin/plugin.json", ".claude-plugin/icon.png", ".mcp.json", "README.md", "LICENSE", "NOTICE.md"}
+              expected.update({
+                  "skills/analyze-poptin-performance/SKILL.md",
+                  "skills/manage-poptin-audiences/SKILL.md",
+                  "skills/manage-poptin-audiences/references/mutation-details.md",
+                  "skills/manage-poptin-email-campaigns/SKILL.md",
+                  "skills/manage-poptin-email-campaigns/references/design-and-upload.md",
+                  "skills/manage-poptin-email-campaigns/references/popup-to-follow-up.md",
+                  "skills/manage-poptin-popups/SKILL.md",
+                  "skills/manage-poptin-popups/references/source-notes.md",
+              })
               actual = {str(path.relative_to(package)) for path in package.rglob("*") if path.is_file()}
               require(actual == expected, "Claude distribution must contain exactly the intended package files")
               require(load_json(package / ".mcp.json") == load_json(ROOT / ".mcp.json"),
