@@ -1,13 +1,24 @@
 {
   "name": "poptin",
-  "displayName": "Poptin",
+  "displayName": "Email Marketing & Pop Ups - Poptin",
   "version": "1.0.0",
-  "description": "Manage Poptin popups, forms, email campaigns, segments, and analytics through AI assistants.",
-  "author": { "name": "Poptin", "url": "https://www.poptin.com" },
+  "description": "Run email marketing campaigns and manage popups and forms with Poptin in Claude. Draft newsletters or promotional emails, choose an email template, and preview exactly who can receive each campaign. Build audience segments based on subscriber activity, compare pop up conversion rates by device, and pause or resume existing popups and forms. See which campaigns get the most clicks, use those insights to plan your next offer, and approve each send or schedule.",
+  "author": {
+    "name": "Poptin",
+    "url": "https://www.poptin.com"
+  },
   "homepage": "https://www.poptin.com/mcp/",
   "repository": "https://github.com/Poptin-LTD/Poptin-MCP",
   "license": "MIT",
-  "keywords": ["poptin", "mcp", "marketing", "popups", "forms", "email", "analytics"],
+  "keywords": [
+    "poptin",
+    "mcp",
+    "marketing",
+    "popups",
+    "forms",
+    "email",
+    "analytics"
+  ],
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://www.poptin.com/privacy-policy/"
 }

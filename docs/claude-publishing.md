@@ -9,7 +9,7 @@ PNG image, with no local server code; directory approval remains separate.
 
 The distribution contains exactly six files: the manifest and PNG icon inside
 `.claude-plugin`, plus `.mcp.json`, `README.md`, `LICENSE`, and `NOTICE.md` at the
-package root. CI enforces this file set, shared identity/version/description,
+package root, and the bundled `skills` directory. CI enforces this file set, shared identity and version,
 license consistency, icon requirements, and the hosted endpoint. Claude metadata
 is allowed only in `plugins/claude/.claude-plugin`; do not restore a root copy.
 
