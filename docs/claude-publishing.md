@@ -11,7 +11,8 @@ The distribution contains exactly six files: the manifest and PNG icon inside
 `.claude-plugin`, plus `.mcp.json`, `README.md`, `LICENSE`, and `NOTICE.md` at the
 package root, and the bundled `skills` directory. CI enforces this file set, shared identity and version,
 license consistency, icon requirements, and the hosted endpoint. Claude metadata
-is allowed only in `plugins/claude/.claude-plugin`; do not restore a root copy.
+is allowed only in the `.claude-plugin` folder of a package listed in
+`CLAUDE_PACKAGES` in the Validate workflow; do not restore a root copy.
 
 The package's `.mcp.json` matches the root `.mcp.json`: `type: "http"` and the
 Poptin URL. Claude discovers OAuth and users authenticate through `/mcp`; do not
@@ -20,7 +21,29 @@ remains because Cursor's manifest references it. The portable root `mcp.json`
 uses `streamable-http`, as required by its own schema. These are client-specific
 spellings for the same hosted transport.
 
+## Email campaigns package
+
+`plugins/claude-email-campaigns` is a separate plugin for the Poptin Campaigns
+connector at `https://mcp.popt.in/mcp/email-campaigns`. It has its own name,
+version, listing text, and skills. Do not publish or submit it until that
+endpoint is live in production.
+
+The workflow's `CLAUDE_PACKAGES` entry lists every tool and resource the campaigns
+server offers, and CI rejects a skill that names anything else. CI cannot read the
+hosted server, so when its tools, resources, or instructions change, update that
+entry and review the skills.
+
+Its two skills use the same names and text as the ones in `plugins/claude`. They
+differ only where this connector's tools or rules differ, so make any other skill
+change in both packages.
+
+To make another package, copy a package folder, change the name in its
+`plugin.json` and `.mcp.json`, update its listing text and README, and add an entry
+to `CLAUDE_PACKAGES`.
+
 ## Validate and submit
+
+These steps use `plugins/claude`. Submit each package separately, with its own path.
 
 1. Run the repository's Validate workflow. From the repository root, also run:
 

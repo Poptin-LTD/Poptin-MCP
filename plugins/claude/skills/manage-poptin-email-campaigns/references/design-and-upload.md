@@ -24,8 +24,8 @@ Prepare the final ZIP before opening an upload session; the session lasts five m
 
 After consent and preparation:
 
-1. Call `begin-email-campaign-design-upload` with the campaign UID and, if used, the ZIP digest. Check the returned method, destination, fields, expiry, maximum size and thumbnail contract. If the prepared files do not comply, fix them before uploading; obtain a new session if the original expires. Do not alter returned destinations or synthesize a signed URL.
-2. Submit the returned presigned POST using multipart form data. Send every returned field exactly as supplied, including `tagging`, and add the ZIP as the final field named `file`. Do not add, omit or reinterpret form fields.
+1. Call `begin-email-campaign-design-upload` with the campaign UID and, if used, the ZIP digest. Check the returned method, destination, file field, expiry, maximum size and thumbnail contract. If the prepared files do not comply, fix them before uploading; obtain a new session if the original expires. Do not alter returned destinations or synthesize a signed URL.
+2. POST the ZIP to the returned URL as multipart form data, using the file field named `file`. No additional form fields are required.
 3. After the upload returns HTTP 204, call `commit-email-campaign-design-upload` with the same campaign UID and `upload_id`, and the matching ZIP digest when used. If a pre-existing ZIP uses a different root-level PNG name, pass its exact basename as `thumbnail_filename`; `thumbnail.png` remains the canonical stored name.
 4. Commit applies antivirus, ZIP safety, anti-spam and merge-tag checks. Treat a failure as a blocker to fix, not permission to bypass validation. Check actual state before retrying an uncertain operation. Reusing the same consumed upload ID is idempotent according to the current tool contract.
 5. Inspect the committed warnings and re-preview using `get-email-campaign-template-content` with `campaign_uid`. A successful upload alone is not proof the design was committed, and a committed design is not permission to send it.

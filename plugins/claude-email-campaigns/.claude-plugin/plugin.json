@@ -1,0 +1,42 @@
+{
+  "name": "poptin-email-campaigns",
+  "displayName": "Email Campaigns & Newsletters - Poptin",
+  "version": "1.0.0",
+  "description": "Create email marketing campaigns in Claude and save them in Poptin. Draft a newsletter, promotional email, or email announcement using a Poptin template. Before an email broadcast or email blast, preview how many subscribers are eligible to receive it. Send a test to an address you confirm, then send or schedule the email campaign only after you approve it. Compare opens and clicks across past campaigns to plan your next send.",
+  "author": {
+    "name": "Poptin",
+    "url": "https://www.poptin.com"
+  },
+  "homepage": "https://www.poptin.com/mcp/",
+  "repository": "https://github.com/Poptin-LTD/Poptin-MCP",
+  "license": "MIT",
+  "keywords": [
+    "email campaign",
+    "email campaigns",
+    "email campaign builder",
+    "create email campaign",
+    "email campaign management",
+    "email marketing",
+    "AI email marketing",
+    "email newsletter",
+    "newsletter",
+    "newsletter creator",
+    "email broadcast",
+    "Mailchimp",
+    "email blast",
+    "promotional email",
+    "email announcement",
+    "bulk email campaign",
+    "email campaign templates",
+    "email campaign scheduling",
+    "email campaign analytics",
+    "email campaign reporting",
+    "Omnisend",
+    "email campaign preview",
+    "Klaviyo",
+    "send newsletter",
+    "ecommerce email campaign"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://www.poptin.com/privacy-policy/"
+}

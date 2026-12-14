@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "poptin-email-campaigns": {
+      "type": "http",
+      "url": "https://mcp.popt.in/mcp/email-campaigns"
+    }
+  }
+}
