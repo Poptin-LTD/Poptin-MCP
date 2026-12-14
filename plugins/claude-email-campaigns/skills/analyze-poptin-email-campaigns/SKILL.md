@@ -1,9 +1,9 @@
 ---
-name: analyze-poptin-performance
+name: analyze-poptin-email-campaigns
 description: Review Poptin email campaign performance and inspect saved segments using the connected Poptin account.
 ---
 
-# Analyze Poptin performance
+# Analyze Poptin email campaigns
 
 Use the connected Poptin MCP tools for account data. Follow the user's requested scope and reporting period. If the connection is unavailable, explain that account data cannot be read until Poptin is connected. Do not substitute invented results.
 

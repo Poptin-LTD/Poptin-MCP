@@ -34,7 +34,7 @@ Use the Poptin tools exposed by this Claude session. The identifiers below are s
 ## Manage existing campaigns
 
 - Use `pause-email-campaign` only for a requested pause of a sending or queued campaign; already paused is unchanged. Under-review campaigns cannot be paused.
-- Use `resume-email-campaign` only for a requested resumption of a paused or errored campaign. Already sending, queued or scheduled is unchanged; under-review campaigns cannot be resumed. Make clear that resuming may restart delivery.
+- Use `resume-email-campaign` only for a requested resumption of a paused or errored campaign. Already sending, queued or scheduled is unchanged; under-review campaigns cannot be resumed. Make clear that resuming may restart delivery. Explain this and get fresh explicit approval before calling it.
 - For `delete-email-campaign`, treat the initial delete request as intent only. First call with `confirm_delete=false`, explain that deletion is permanent and identify the campaign, then ask for fresh explicit approval. Set `confirm_delete=true` only after that approval. The server permits deletion of non-sending campaigns, including queued or under-review campaigns; do not confuse deletion with pausing.
 - Verify changes through `get-email-campaign` or the relevant returned state. Report missing access, validation errors or incomplete results honestly. Do not imply campaign creation tools can build popup designs or multi-step behavioral email automations.
 

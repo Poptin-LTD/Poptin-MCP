@@ -46,5 +46,5 @@ The package uses the [MIT license](LICENSE), with branding exclusions in
 
 ## Included skills
 
-- [Analyze performance](skills/analyze-poptin-performance/SKILL.md)
+- [Analyze email campaigns](skills/analyze-poptin-email-campaigns/SKILL.md)
 - [Manage email campaigns](skills/manage-poptin-email-campaigns/SKILL.md)

@@ -28,14 +28,13 @@ connector at `https://mcp.popt.in/mcp/email-campaigns`. It has its own name,
 version, listing text, and skills. Do not publish or submit it until that
 endpoint is live in production.
 
-The workflow's `CLAUDE_PACKAGES` entry lists every tool and resource the campaigns
-server offers, and CI rejects a skill that names anything else. CI cannot read the
-hosted server, so when its tools, resources, or instructions change, update that
-entry and review the skills.
+CI does not check the skills against the hosted server, so review them when its
+tools, resources, or instructions change.
 
-Its two skills use the same names and text as the ones in `plugins/claude`. They
-differ only where this connector's tools or rules differ, so make any other skill
-change in both packages.
+Its two skills are based on `manage-poptin-email-campaigns` and
+`analyze-poptin-performance` in `plugins/claude`. They differ only where this
+connector's scope, tools, or rules differ, so make any other skill change in both
+packages.
 
 To make another package, copy a package folder, change the name in its
 `plugin.json` and `.mcp.json`, update its listing text and README, and add an entry

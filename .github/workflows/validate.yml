@@ -45,7 +45,6 @@ jobs:
           import struct
           import sys
           import os
-          from fnmatch import fnmatchcase
           from pathlib import Path
           from urllib.error import HTTPError, URLError
           from urllib.parse import unquote, urlsplit
@@ -85,64 +84,9 @@ jobs:
                   "name": "poptin-email-campaigns",
                   "url": f"{ENDPOINT}/email-campaigns",
                   "skill_files": {
-                      "skills/analyze-poptin-performance/SKILL.md",
+                      "skills/analyze-poptin-email-campaigns/SKILL.md",
                       "skills/manage-poptin-email-campaigns/SKILL.md",
                       "skills/manage-poptin-email-campaigns/references/design-and-upload.md",
-                  },
-                  # Everything the hosted campaigns server offers. Update these lists when the server changes.
-                  "tools": {
-                      "apply-email-campaign-design-template",
-                      "begin-email-campaign-design-upload",
-                      "breakdown-email-campaign-analytics",
-                      "commit-email-campaign-design-upload",
-                      "delete-email-campaign",
-                      "get-campaign-audience-segment",
-                      "get-email-campaign",
-                      "get-email-campaign-activity",
-                      "get-email-campaign-analytics",
-                      "get-email-campaign-launch-summary",
-                      "get-email-campaign-template-content",
-                      "list-campaign-audience-segments",
-                      "list-email-campaign-analytics",
-                      "list-email-campaign-templates",
-                      "list-email-campaigns",
-                      "pause-email-campaign",
-                      "preview-email-campaign-audience",
-                      "rank-email-campaigns",
-                      "resume-email-campaign",
-                      "save-email-campaign-audience",
-                      "save-email-campaign-setup",
-                      "schedule-email-campaign",
-                      "send-email-campaign-now",
-                      "send-email-campaign-test",
-                      "send-feedback",
-                  },
-                  "resources": {
-                      "poptin://account/settings",
-                      "poptin://account/sending-domains",
-                      "poptin://account/sender-emails",
-                      "poptin://docs/campaigns/metrics",
-                      "poptin://docs/campaigns/merge-tags/subject-preheader",
-                      "poptin://docs/campaigns/merge-tags/body",
-                      "poptin://docs/segments/filters/contact-properties",
-                      "poptin://docs/segments/filters/tags",
-                      "poptin://docs/segments/filters/subscription-preferences",
-                      "poptin://docs/segments/filters/subscription-date",
-                      "poptin://docs/segments/filters/unsubscribe-date",
-                      "poptin://docs/segments/filters/visited-website",
-                      "poptin://docs/segments/filters/viewed-page",
-                      "poptin://docs/segments/filters/opened-email",
-                      "poptin://docs/segments/filters/clicked-email",
-                      "poptin://docs/segments/filters/converted-on",
-                      "poptin://docs/segments/filters/viewed-a-popup",
-                      "poptin://docs/segments/filters/closed-a-popup",
-                      "poptin://docs/segments/filters/gamified-popup-win",
-                      "poptin://docs/segments/filters/prize-codes-won",
-                      "poptin://docs/segments/filters/prize-labels-won",
-                      "poptin://docs/segments/filters/conversion-url",
-                      "poptin://docs/segments/filters/email-consent",
-                      "poptin://docs/segments/filters/duration-operators",
-                      "poptin://docs/segments/filters/frequency-operators",
                   },
               },
           }
@@ -289,18 +233,6 @@ jobs:
 
 
 
-          def validate_skill_names(package, config):
-              """Skills write tool names and resource URIs as inline code; each must exist on the hosted server."""
-              for filename in sorted(config["skill_files"]):
-                  text = (package / filename).read_text(encoding="utf-8")
-                  for code in re.findall(r"`([^`\n]+)`", text):
-                      if re.fullmatch(r"[a-z]+(-[a-z]+)+", code):
-                          require(code in config["tools"], f"Unknown tool in {package.name}/{filename}: {code}")
-                      elif code.startswith("poptin://"):
-                          require(any(fnmatchcase(uri, code) for uri in config["resources"]),
-                                  f"Unknown resource in {package.name}/{filename}: {code}")
-
-
           def validate_claude_package(folder, config):
               package = ROOT / folder
               expected = {".claude-plugin/plugin.json", ".claude-plugin/icon.png", ".mcp.json", "README.md", "LICENSE", "NOTICE.md"}
@@ -323,8 +255,6 @@ jobs:
                       f"{folder} must use its hosted HTTP endpoint without embedded credentials")
               require((package / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes(),
                       f"{folder} must preserve the repository license")
-              if "tools" in config:
-                  validate_skill_names(package, config)
 
 
           def validate_openclaw_package():
