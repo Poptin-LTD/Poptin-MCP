@@ -1,4 +1,4 @@
-# Newsletters & Email Campaigns - Poptin
+# Email Campaigns & Newsletters - Poptin
 
 Connect Claude to your Poptin account to create, design, send, schedule, and
 analyze email campaigns. Poptin hosts the MCP server at
