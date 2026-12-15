@@ -227,10 +227,13 @@ following the [submission guide](docs/claude-publishing.md).
 For the OpenClaw catalog, see [Publish Poptin to ClawHub](docs/openclaw-publishing.md).
 The dedicated package and manual GitHub Actions workflow publish through ClawHub.
 
-The [Validate workflow](.github/workflows/validate.yml) checks schemas, manifest
+For Google Antigravity Marketplace submissions, use [plugins/antigravity](plugins/antigravity/README.md)
+and [Submit Poptin to Antigravity](docs/antigravity-publishing.md).
+
+The [Validate workflow](https://github.com/Poptin-LTD/Poptin-MCP/blob/main/.github/workflows/validate.yml) checks schemas, manifest
 consistency, assets, and documentation.
 
-After merging reviewed changes, run [Publish to MCP Registry](.github/workflows/publish-mcp.yml)
+After merging reviewed changes, run [Publish to MCP Registry](https://github.com/Poptin-LTD/Poptin-MCP/blob/main/.github/workflows/publish-mcp.yml)
 manually from the default branch, or push a fresh `vMAJOR.MINOR.PATCH` repository
 tag at a commit on that branch. Publication waits for validation and verifies the
 resulting registry record; its Actions summary links to the listing.

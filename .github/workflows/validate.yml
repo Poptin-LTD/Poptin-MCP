@@ -90,6 +90,8 @@ jobs:
                   },
               },
           }
+          ANTIGRAVITY_PACKAGE = "plugins/antigravity"
+          ANTIGRAVITY_SKILL_FILES = CLAUDE_PACKAGES["plugins/claude"]["skill_files"]
 
 
           def require(condition, message):
@@ -278,6 +280,49 @@ jobs:
                       "OpenClaw distribution must preserve the repository license")
 
 
+          def validate_antigravity_package():
+              package = ROOT / ANTIGRAVITY_PACKAGE
+              registry = load_json(ROOT / "server.json")
+              expected = {
+                  "plugin.json",
+                  "mcp_config.json",
+                  "assets/logo.png",
+                  "README.md",
+                  "LICENSE",
+                  "NOTICE.md",
+              }
+              expected.update(ANTIGRAVITY_SKILL_FILES)
+              actual = {str(path.relative_to(package)) for path in package.rglob("*") if path.is_file()}
+              require(actual == expected, f"{ANTIGRAVITY_PACKAGE} must contain exactly the intended package files")
+              manifest = load_json(package / "plugin.json")
+              require(manifest["name"] == "poptin", "Unexpected Antigravity plugin name")
+              require(manifest["displayName"] == "Poptin", "Antigravity displayName must be Poptin")
+              require(manifest["version"] == registry["version"],
+                      "Antigravity plugin version must match server.json")
+              require(manifest["repository"] == REPOSITORY and manifest["license"] == "MIT",
+                      "Inconsistent Antigravity metadata")
+              require(manifest["logo"] == "assets/logo.png", "Antigravity logo path must stay inside its distribution")
+              prompts = manifest["suggestedPrompts"]
+              require(isinstance(prompts, list) and len(prompts) == 3 and len(set(prompts)) == len(prompts),
+                      "Antigravity must supply three distinct suggestedPrompts")
+              require(all(isinstance(prompt, str) and 0 < len(prompt) <= 256 and "\n" not in prompt for prompt in prompts),
+                      "Antigravity suggestedPrompts must be single lines")
+              require(load_json(package / "mcp_config.json") == {"mcpServers": {"poptin": {"serverUrl": ENDPOINT}}},
+                      "Antigravity mcp_config.json must point at the hosted endpoint without credentials")
+              claude_icon = (ROOT / "plugins/claude/.claude-plugin/icon.png").read_bytes()
+              icon = (package / "assets/logo.png").read_bytes()
+              require(icon == claude_icon, "Antigravity logo must match the Claude marketplace icon")
+              require(icon[:8] == b"\x89PNG\r\n\x1a\n", "Antigravity listing icon must be PNG")
+              width, height = struct.unpack(">II", icon[16:24])
+              require(width == height and 512 <= width <= 2048 and len(icon) < 2 * 1024 * 1024,
+                      "Antigravity listing icon must be square, 512–2048 pixels, and under 2 MiB")
+              require((package / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes(),
+                      "Antigravity distribution must preserve the repository license")
+              notice = (package / "NOTICE.md").read_text(encoding="utf-8")
+              require("redistribute" in notice.lower(),
+                      "Antigravity NOTICE.md must grant logo redistribution for marketplace bundles")
+
+
           def validate_root_package():
               allowed = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
               for path in ROOT.rglob("*"):
@@ -289,7 +334,9 @@ jobs:
                           f"Claude metadata is allowed only in the .claude-plugin folder of a listed Claude package: {relative}")
                   if not path.is_file():
                       continue
-                  require(path.suffix.lower() in allowed or str(relative) in {"LICENSE", ".gitignore", "plugins/openclaw/LICENSE"}
+                  require(path.suffix.lower() in allowed or str(relative) in {
+                          "LICENSE", ".gitignore", "plugins/openclaw/LICENSE", "plugins/antigravity/LICENSE",
+                      }
                           or (relative.name == "LICENSE" and relative.parent.as_posix() in CLAUDE_PACKAGES),
                           f"Unexpected file type: {relative}")
                   require(path.name not in {"requirements-dev.txt", "package.json", "package-lock.json", "pyproject.toml"},
@@ -375,6 +422,7 @@ jobs:
               for folder, config in CLAUDE_PACKAGES.items():
                   validate_claude_package(folder, config)
               validate_openclaw_package()
+              validate_antigravity_package()
               print("PASS endpoint, identity, version, native configurations, and listing assets")
               validate_root_package()
               print("PASS repository file types and isolated Claude package locations")
