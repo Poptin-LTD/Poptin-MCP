@@ -1,8 +1,8 @@
 {
   "name": "poptin-email-campaigns",
-  "displayName": "Email Campaigns & Newsletters - Poptin",
+  "displayName": "Newsletters & Email Campaigns - Poptin",
   "version": "1.0.0",
-  "description": "Create email marketing campaigns in Claude and save them in Poptin. Draft a newsletter, promotional email, or email announcement using a Poptin template. Before an email broadcast or email blast, preview how many subscribers are eligible to receive it. Send a test to an address you confirm, then send or schedule the email campaign only after you approve it. Compare opens and clicks across past campaigns to plan your next send.",
+  "description": "Draft and analyze email marketing campaigns, send test emails, and send, schedule, pause, resume, or delete campaigns in Poptin.",
   "author": {
     "name": "Poptin",
     "url": "https://www.poptin.com"

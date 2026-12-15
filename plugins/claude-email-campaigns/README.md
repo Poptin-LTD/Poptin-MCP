@@ -1,9 +1,11 @@
-# Email Campaigns & Newsletters - Poptin
+# Newsletters & Email Campaigns - Poptin
 
 Connect Claude to your Poptin account to create, design, send, schedule, and
 analyze email campaigns. Poptin hosts the MCP server at
 `https://mcp.popt.in/mcp/email-campaigns`. This plugin connects to that service
 over HTTP and does not run a local server or install dependencies.
+
+Poptin can send test emails to addresses you confirm, send email marketing campaigns to eligible subscribers immediately, or schedule them for later. It can pause a campaign, resume delivery to remaining recipients, and permanently delete a campaign that isn't currently sending. Claude asks for explicit confirmation before sending, scheduling, resuming delivery, or deleting a campaign. Saving a draft does not send an email.
 
 This connector covers email campaigns only. Use the main Poptin connector for
 popups, forms, creating or editing segments, contact properties, and
