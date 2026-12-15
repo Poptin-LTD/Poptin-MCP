@@ -64,6 +64,33 @@ jobs:
           }
           IGNORED = {".git", ".venv", ".cache", "__pycache__", "dist", "node_modules"}
 
+          # Each Claude package connects to one hosted server. To add a package, add its folder and one entry here.
+          CLAUDE_PACKAGES = {
+              "plugins/claude": {
+                  "name": "poptin",
+                  "url": ENDPOINT,
+                  "skill_files": {
+                      "skills/analyze-poptin-performance/SKILL.md",
+                      "skills/manage-poptin-audiences/SKILL.md",
+                      "skills/manage-poptin-audiences/references/mutation-details.md",
+                      "skills/manage-poptin-email-campaigns/SKILL.md",
+                      "skills/manage-poptin-email-campaigns/references/design-and-upload.md",
+                      "skills/manage-poptin-email-campaigns/references/popup-to-follow-up.md",
+                      "skills/manage-poptin-popups/SKILL.md",
+                      "skills/manage-poptin-popups/references/source-notes.md",
+                  },
+              },
+              "plugins/claude-email-campaigns": {
+                  "name": "poptin-email-campaigns",
+                  "url": f"{ENDPOINT}/email-campaigns",
+                  "skill_files": {
+                      "skills/analyze-poptin-email-campaigns/SKILL.md",
+                      "skills/manage-poptin-email-campaigns/SKILL.md",
+                      "skills/manage-poptin-email-campaigns/references/design-and-upload.md",
+                  },
+              },
+          }
+
 
           def require(condition, message):
               if not condition:
@@ -176,21 +203,9 @@ jobs:
                   require(load_json(ROOT / filename)[key] == {"poptin": expected},
                           f"Unexpected endpoint, transport, headers, or server entries in {filename}")
 
-              for filename in ("plugins/claude/.claude-plugin/plugin.json", ".cursor-plugin/plugin.json"):
-                  data = load_json(ROOT / filename)
-                  require(data["repository"] == REPOSITORY and data["license"] == "MIT", f"Inconsistent metadata: {filename}")
-              claude = load_json(ROOT / "plugins/claude/.claude-plugin/plugin.json")
-              require(claude["privacyPolicyUrl"] == "https://www.poptin.com/privacy-policy/",
-                      "Claude listing must explicitly identify Poptin's privacy policy")
-              require(claude["icon"] == "./.claude-plugin/icon.png", "Claude icon must stay inside its distribution")
-              icon = contained_file(ROOT / "plugins/claude", claude["icon"])
-              icon_data = icon.read_bytes()
-              require(icon_data[:8] == b"\x89PNG\r\n\x1a\n", "Claude listing icon must be PNG")
-              width, height = struct.unpack(">II", icon_data[16:24])
-              require(width == height and 512 <= width <= 2048 and len(icon_data) < 2 * 1024 * 1024,
-                      "Claude listing icon must be square, 512–2048 pixels, and under 2 MiB")
               cursor = load_json(ROOT / ".cursor-plugin/plugin.json")
               require(cursor["mcpServers"] == "./.mcp.json", "Cursor must use the native HTTP configuration")
+              require(cursor["repository"] == REPOSITORY and cursor["license"] == "MIT", "Inconsistent Cursor metadata")
               contained_file(ROOT, cursor["mcpServers"])
               contained_file(ROOT, cursor["logo"])
 
@@ -218,25 +233,28 @@ jobs:
 
 
 
-          def validate_claude_package():
-              package = ROOT / "plugins/claude"
+          def validate_claude_package(folder, config):
+              package = ROOT / folder
               expected = {".claude-plugin/plugin.json", ".claude-plugin/icon.png", ".mcp.json", "README.md", "LICENSE", "NOTICE.md"}
-              expected.update({
-                  "skills/analyze-poptin-performance/SKILL.md",
-                  "skills/manage-poptin-audiences/SKILL.md",
-                  "skills/manage-poptin-audiences/references/mutation-details.md",
-                  "skills/manage-poptin-email-campaigns/SKILL.md",
-                  "skills/manage-poptin-email-campaigns/references/design-and-upload.md",
-                  "skills/manage-poptin-email-campaigns/references/popup-to-follow-up.md",
-                  "skills/manage-poptin-popups/SKILL.md",
-                  "skills/manage-poptin-popups/references/source-notes.md",
-              })
+              expected.update(config["skill_files"])
               actual = {str(path.relative_to(package)) for path in package.rglob("*") if path.is_file()}
-              require(actual == expected, "Claude distribution must contain exactly the intended package files")
-              require(load_json(package / ".mcp.json") == load_json(ROOT / ".mcp.json"),
-                      "Claude and Cursor must use the same native HTTP configuration without embedded credentials")
+              require(actual == expected, f"{folder} must contain exactly the intended package files")
+              manifest = load_json(package / ".claude-plugin/plugin.json")
+              require(manifest["name"] == config["name"], f"Unexpected plugin name in {folder}")
+              require(re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]), f"Use a three-part release version in {folder}")
+              require(manifest["repository"] == REPOSITORY and manifest["license"] == "MIT", f"Inconsistent metadata: {folder}")
+              require(manifest["privacyPolicyUrl"] == "https://www.poptin.com/privacy-policy/",
+                      f"{folder} listing must explicitly identify Poptin's privacy policy")
+              require(manifest["icon"] == "./.claude-plugin/icon.png", f"{folder} icon must stay inside its distribution")
+              icon_data = contained_file(package, manifest["icon"]).read_bytes()
+              require(icon_data[:8] == b"\x89PNG\r\n\x1a\n", f"{folder} listing icon must be PNG")
+              width, height = struct.unpack(">II", icon_data[16:24])
+              require(width == height and 512 <= width <= 2048 and len(icon_data) < 2 * 1024 * 1024,
+                      f"{folder} listing icon must be square, 512–2048 pixels, and under 2 MiB")
+              require(load_json(package / ".mcp.json") == {"mcpServers": {config["name"]: {"type": "http", "url": config["url"]}}},
+                      f"{folder} must use its hosted HTTP endpoint without embedded credentials")
               require((package / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes(),
-                      "Claude distribution must preserve the repository license")
+                      f"{folder} must preserve the repository license")
 
 
           def validate_openclaw_package():
@@ -267,11 +285,12 @@ jobs:
                   if any(part in IGNORED for part in relative.parts):
                       continue
                   require(not path.is_symlink(), f"Package cannot contain symlinks: {relative}")
-                  require(".claude-plugin" not in relative.parts or relative.parts[:3] == ("plugins", "claude", ".claude-plugin"),
-                          f"Claude metadata is allowed only in plugins/claude/.claude-plugin: {relative}")
+                  require(".claude-plugin" not in relative.parts or ("/".join(relative.parts[:2]) in CLAUDE_PACKAGES and relative.parts[2] == ".claude-plugin"),
+                          f"Claude metadata is allowed only in the .claude-plugin folder of a listed Claude package: {relative}")
                   if not path.is_file():
                       continue
-                  require(path.suffix.lower() in allowed or str(relative) in {"LICENSE", ".gitignore", "plugins/openclaw/LICENSE", "plugins/claude/LICENSE"},
+                  require(path.suffix.lower() in allowed or str(relative) in {"LICENSE", ".gitignore", "plugins/openclaw/LICENSE"}
+                          or (relative.name == "LICENSE" and relative.parent.as_posix() in CLAUDE_PACKAGES),
                           f"Unexpected file type: {relative}")
                   require(path.name not in {"requirements-dev.txt", "package.json", "package-lock.json", "pyproject.toml"},
                           f"Development manifest: {relative}")
@@ -353,11 +372,12 @@ jobs:
                   validate_schema(filename, args.schema_dir)
                   print(f"PASS {filename}: official JSON schema")
               validate_metadata()
-              validate_claude_package()
+              for folder, config in CLAUDE_PACKAGES.items():
+                  validate_claude_package(folder, config)
               validate_openclaw_package()
               print("PASS endpoint, identity, version, native configurations, and listing assets")
               validate_root_package()
-              print("PASS repository file types and isolated Claude package location")
+              print("PASS repository file types and isolated Claude package locations")
               validate_workflow()
               print("PASS workflow YAML and permissions")
               validate_documents()
