@@ -1,6 +1,6 @@
 ---
 name: manage-poptin-email-campaigns
-description: Create, edit and design Poptin email campaigns, review launch readiness, send approved tests, send or schedule with confirmation, and manage existing campaigns. Use for campaign work, not popup design or email automations or transactional email.
+description: Create, edit and design Poptin email campaigns, review launch readiness, send approved tests, send or schedule campaigns with confirmation, and pause, resume or delete existing campaigns. Use for campaign work, not popup design or email automations or transactional email.
 ---
 
 # Manage Poptin email campaigns
