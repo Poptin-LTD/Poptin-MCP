@@ -89,6 +89,15 @@ jobs:
                       "skills/manage-poptin-email-campaigns/references/design-and-upload.md",
                   },
               },
+              "plugins/claude-popups-and-forms": {
+                  "name": "poptin-popups-and-forms",
+                  "url": f"{ENDPOINT}/popups-and-forms",
+                  "skill_files": {
+                      "skills/analyze-poptin-popups-and-forms/SKILL.md",
+                      "skills/manage-poptin-popups/SKILL.md",
+                      "skills/manage-poptin-popups/references/source-notes.md",
+                  },
+              },
           }
           ANTIGRAVITY_PACKAGE = "plugins/antigravity"
           ANTIGRAVITY_SKILL_FILES = CLAUDE_PACKAGES["plugins/claude"]["skill_files"]

@@ -1,0 +1,42 @@
+{
+  "name": "poptin-popups-and-forms",
+  "displayName": "Pop Ups & Forms - Poptin",
+  "version": "1.0.0",
+  "description": "Analyze popup and form performance, and rename, pause, resume, move to another domain, or delete existing popups and forms in Poptin.",
+  "author": {
+    "name": "Poptin",
+    "url": "https://www.poptin.com"
+  },
+  "homepage": "https://www.poptin.com/mcp/",
+  "repository": "https://github.com/Poptin-LTD/Poptin-MCP",
+  "license": "MIT",
+  "keywords": [
+    "popup",
+    "popups",
+    "pop up",
+    "pop ups",
+    "website popup",
+    "exit intent popup",
+    "lead capture popup",
+    "popup analytics",
+    "popup conversion rate",
+    "popup performance",
+    "popup management",
+    "embedded form",
+    "website forms",
+    "signup form",
+    "lead generation form",
+    "contact form",
+    "form analytics",
+    "conversion rate optimization",
+    "lead generation",
+    "OptinMonster",
+    "Sumo",
+    "Privy",
+    "OptiMonk",
+    "website conversion",
+    "ecommerce popup"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://www.poptin.com/privacy-policy/"
+}
