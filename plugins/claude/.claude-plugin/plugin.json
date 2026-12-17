@@ -1,7 +1,7 @@
 {
   "name": "poptin",
   "displayName": "Email Marketing & Pop Ups - Poptin",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Run email marketing campaigns and manage popups and forms with Poptin in Claude. Draft newsletters or promotional emails, choose an email template, and preview exactly who can receive each campaign. Build audience segments based on subscriber activity, compare pop up conversion rates by device, and pause or resume existing popups and forms. See which campaigns get the most clicks, use those insights to plan your next offer, and approve each send or schedule.",
   "author": {
     "name": "Poptin",
