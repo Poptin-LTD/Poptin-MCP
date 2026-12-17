@@ -95,7 +95,6 @@ jobs:
                   "skill_files": {
                       "skills/analyze-poptin-popups-and-forms/SKILL.md",
                       "skills/manage-poptin-popups/SKILL.md",
-                      "skills/manage-poptin-popups/references/source-notes.md",
                   },
               },
           }

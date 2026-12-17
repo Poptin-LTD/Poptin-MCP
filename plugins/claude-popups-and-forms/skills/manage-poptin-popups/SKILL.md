@@ -29,5 +29,3 @@ After rename, pause, resume or domain change, verify with `get-poptin` in invent
 Popup template catalog, draft creation, font listing, design preview and design apply tools are not registered in the server registration reviewed for this package. Do not promise to create or redesign a popup. Explain the unsupported step and offer to help with an available existing-popup operation if useful. Email campaigns, segments, contact properties and subscription topics are not available in this connector; suggest the Poptin Campaigns connector for email campaigns or the main Poptin connector for the rest.
 
 Report human-readable names, resulting states and material warnings. Keep UIDs and protocol details out of ordinary replies unless needed for troubleshooting.
-
-Implementation basis and source-checked schemas: [source notes](references/source-notes.md). Revalidate against deployed capabilities before use.
