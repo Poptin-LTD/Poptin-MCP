@@ -36,6 +36,19 @@ Its two skills are based on `manage-poptin-email-campaigns` and
 connector's scope, tools, or rules differ, so make any other skill change in both
 packages.
 
+## Pop ups package
+
+`plugins/claude-popups-and-forms` is a separate plugin for the Pop Ups & Forms connector
+at `https://mcp.popt.in/mcp/popups-and-forms`. It covers existing popups and forms only:
+inventory, analytics, rename, pause, resume, domain changes, and deletion. Do
+not publish or submit it until that endpoint is live in production.
+
+`manage-poptin-popups` is based on the skill of the same name in
+`plugins/claude`. `analyze-poptin-popups-and-forms` is the popup part of
+`analyze-poptin-performance`. Make any shared skill change in both packages.
+When popup creation tools ship on this connector, update both skills and the
+listing text before submitting a new version.
+
 To make another package, copy a package folder, change the name in its
 `plugin.json` and `.mcp.json`, update its listing text and README, and add an entry
 to `CLAUDE_PACKAGES`.
