@@ -1,7 +1,7 @@
 {
   "name": "poptin-popups-and-forms",
   "displayName": "Pop Ups & Forms - Poptin",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Analyze popup and form performance, and rename, pause, resume, move to another domain, or delete existing popups and forms in Poptin.",
   "author": {
     "name": "Poptin",

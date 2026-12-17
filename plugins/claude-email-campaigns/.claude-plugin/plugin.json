@@ -1,7 +1,7 @@
 {
   "name": "poptin-email-campaigns",
   "displayName": "Email Campaigns & Newsletters - Poptin",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Draft and analyze email marketing campaigns, send test emails, and send, schedule, pause, resume, or delete campaigns in Poptin.",
   "author": {
     "name": "Poptin",
