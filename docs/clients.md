@@ -159,6 +159,19 @@ not been verified for this guide.
 [Replit MCP connection guide](https://docs.replit.com/build/connect-via-mcp) ·
 [Install-link reference](https://docs.replit.com/features/mcp/overview#share-your-own-install-link)
 
+## Automatio
+
+1. Open **Integrations**, select the **MCP** tab, and choose **Add by URL**.
+2. Use **Poptin** as the name and `https://mcp.popt.in/mcp` as the URL.
+3. Choose **Sign in with the provider**, then **Save and continue**.
+4. Complete Poptin's OAuth sign-in and select the account to authorize, then ask in
+   a chat: “Show me the popups and embedded forms in my Poptin account.”
+
+The Poptin sign-in page opens from Automatio, but an end-to-end Poptin OAuth
+connection in Automatio has not been verified for this guide.
+
+[Automatio integrations guide](https://automatio.ai/docs/integrations)
+
 ## Other MCP clients
 
 Add a remote **Streamable HTTP** connection using `https://mcp.popt.in/mcp`.
